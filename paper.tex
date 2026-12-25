@@ -1,0 +1,381 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm]{geometry}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{accent}{HTML}{00695D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Boundary distortion of polar sets by starlike maps},pdfauthor={Letian Cheng}}
+\linespread{1.025}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{12pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{10pt}{6pt}{\sffamily\bfseries\color{accent}\Large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{8pt}{3pt}{\sffamily\bfseries\color{accent}\large}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{\mathbb D}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dimh}{\dim_{\mathrm H}}
+\newcommand{\diml}{\dim_{\log}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont
+Boundary distortion of polar sets\\by starlike maps\par}
+\vspace{5pt}
+{\sffamily\bfseries Letian Cheng}\hfill
+{\sffamily\small\href{https://orcid.org/0009-0000-6761-4654}{ORCID 0009-0000-6761-4654}}\par
+\vspace{4pt}
+\textbf{Abstract.}
+A bounded starlike map can send a compact set of logarithmic capacity
+zero and logarithmic measure zero to a set of Hausdorff dimension two.
+This gives a negative answer to both parts of Pommerenke's question
+on boundary length. We obtain the sharp dimension bound in terms of
+logarithmic Hausdorff dimension. We also characterize the Borel sets
+whose images always have zero length.
+
+\section{The question and the results}
+Let $\D$ be the unit disk and $\T=\partial\D$. We consider bounded
+univalent maps $f$ of $\D$ onto domains starlike about $0$, normalized
+by $f(0)=0$ and $f'(0)=1$. Boundary values are radial limits.
+Pommerenke asked whether $\HH^1(f(E))=0$ whenever $E\subset\T$
+has logarithmic capacity zero, or at least when it has zero logarithmic
+measure \cite[Problem 6.55]{hl}. The source tables in \cite{hl}
+trace the question to the 1977 collection \cite{abb}.
+
+For $s>0$ put $h_s(r)=(\log(1/r))^{-s}$ for small $r>0$ and
+$\diml E=\inf\{s>0:\HH^{h_s}(E)=0\}$. Write $\dimh$ for ordinary
+Hausdorff dimension. Thus $\HH^{h_1}$ denotes logarithmic measure
+and $\diml$ uses the gauges of \cite{agk}. A compact set is called
+polar if it has logarithmic capacity zero.
+
+\begin{theorem}\label{main}
+For every such $f$ and every $E\subset\T$,
+\[
+ \dimh f(E)\le\min\{2,1+\diml E\}.
+\]
+For each $0<d\le1$ there are a compact polar $E$ with
+$\diml E=d$ and $\HH^{h_d}(E)=0$, and a map $f$ as above with
+$\dimh f(E)=1+d$. In particular, at $d=1$ the image has dimension
+two and planar measure zero.
+\end{theorem}
+
+\begin{theorem}\label{class}
+For a Borel set $A\subset\T$, $\HH^1(f(A))=0$ for every such map
+if and only if $A$ is countable. Every uncountable $A$ contains a
+compact polar $E$ with $\diml E=0$ for which some $f(E)$ has
+non-$\sigma$-finite $\HH^1$ measure. Given any Hausdorff gauge $h$,
+we can in addition require $\HH^h(E)=0$.
+\end{theorem}
+
+In both constructions $f$ extends homeomorphically to the closed
+disk. It can be chosen arbitrarily close to the identity there, with
+$\re(zf'/f)>\alpha$ for any prescribed $0\le\alpha<1$.
+
+The argument and the modulus play different roles. Boundedness
+restricts the angular spread of a short arc. In the sharp examples,
+most binary digits separate the arguments, while digits at square
+positions make the logarithm of the radius vary over an interval
+up to a controlled error.
+
+\newpage
+\section{Boundary arguments and logarithmic kernels}
+
+The analytic criterion for starlikeness gives $\re(zf'/f)>0$.
+By the Herglotz representation applied to $zf'/f$, there is a
+probability measure $\mu$ on $\T$ such that
+\begin{equation}\label{herg}
+ \log\frac{f(z)}z=-2\int_{\T}\log(1-\bar\xi z)\,d\mu(\xi).
+\end{equation}
+Indeed, subtract $1$ from the representation, divide by $z$ and
+integrate from $0$. All logarithms of analytic factors use the
+branch with value zero at the origin.
+
+Write $M=\|f\|_\infty$. By Schwarz's lemma $|f(z)/z|\le M$, so
+\[
+ \int_{\T}\log\frac{2}{|1-\bar\xi z|}\,d\mu(\xi)
+ \le\log 2+\tfrac12\log M .
+\]
+Fatou's lemma gives the same bound on $\T$. In particular $\mu$
+has no atoms and $\mu(I)\lesssim 1/\log(1/r)$ on each arc $I$
+of small length $r$, by taking $z$ at its midpoint.
+The real part in \eqref{herg} has radial limits everywhere by
+dominated convergence, using
+$|1-\rho e^{iu}|\ge\sqrt{\rho}\,|1-e^{iu}|$ for $0<\rho<1$.
+The imaginary integrand is bounded. Since
+$-2\arg(1-e^{iu})=\pi-u$ for $0<u<2\pi$, a continuous lift
+$\phi(t)=\arg f(e^{it})$ increases by $2\pi\mu(I)$ across $I$.
+
+Thus $f(I)$ lies in a sector of radius $M$ and angle $O(h_1(r))$.
+It takes $O(1/h_1(r))$ disks of radius $h_1(r)$ to cover this
+sector. The cost in dimension $1+s$ is $O(h_s(r))$. Covering $E$
+by short arcs proves $\HH^{1+s}(f(E))=0$ if $\HH^{h_s}(E)=0$.
+This proves the upper bound and the area assertion at $s=1$.
+
+\subsection{The building blocks}
+For $m\ge2$, $\rho=1-e^{-m}$ and a real angle $c$, set
+\[
+ K_{m,c}(z)=-m^{-1}\log(1-\rho e^{-ic}z),\qquad
+ P_\rho(u)=\frac{1-\rho^2}{|1-\rho e^{iu}|^2}.
+\]
+We use uniformly convergent sums $H=\sum a K_{m,c}$ on
+$\overline\D$ with $a\ge0$ and $S=\sum a/m<\infty$.
+Each kernel equals $1$ at $e^{ic}$, has norm at most $2$, and
+satisfies $\re(zK_{m,c}')\ge-1/(2m)$.
+Hence $f(z)=z\exp(\lambda H(z))$ is starlike for small $\lambda>0$.
+Its boundary angle satisfies
+\begin{equation}\label{arg}
+ \phi'(t)=1-\lambda S/2+\frac\lambda2\sum (a/m)P_\rho(t-c).
+\end{equation}
+The formula follows first for finite sums and then in $L^1$, since
+each kernel $P_\rho$ has integral $2\pi$. Thus $\phi$ is absolutely
+continuous and strictly increasing if $\lambda S<2$. Its total increase
+is $2\pi$, so the boundary is a simple polar graph. The argument
+principle identifies its interior with $f(\D)$.
+
+In particular $\re(zf'/f)\ge 1-\lambda S/2$ throughout $\D$, while
+$\|f-z\|_\infty\le e^{\lambda\|H\|_\infty}-1$. All the extra
+requirements on $f$ follow by decreasing $\lambda$ if necessary.
+
+\newpage
+\section{A construction inside any uncountable Borel set}
+
+We prove Theorem~\ref{class} first. By the perfect set theorem an
+uncountable Borel set $A$ contains a compact perfect subset in a short
+arc. Identify this subset with a set $P$ of angles. Construct nested
+disjoint closed intervals $I_v$ indexed by binary words $v$, each
+meeting $P$ in its interior. Start with one interval containing $P$.
+The order of the children is left to right. For $|v|=n$ put
+\[
+ q_v=1+\sum_{1\le j\le n/2}2^{-j}v_{2j},\qquad
+ b_n=2^{-\lfloor n/2\rfloor},\qquad T_v=q_v-b_n .
+\]
+We construct finite sums $H_n$, starting with $H_0=0$, so that
+\[
+ |\re H_n(e^{it})-T_v|\le b_n/8\quad(t\in I_v).
+\]
+At an odd step $T_v$ does not change. Choose two small disjoint
+child intervals per parent and leave the sum unchanged.
+
+At an even step choose two distinct centers in $P$ inside each parent,
+one for each child. At center $c_v$ the required increase
+$a_v=T_v-\re H_{n-1}(e^{ic_v})$ lies between $3b_n/4$ and $9b_n/4$.
+Indeed the target increases by $b_n(1+v_n)$ and the previous error
+is at most $b_n/4$. Set
+\[
+ H_n=H_{n-1}+\sum_{|v|=n}a_v K_{m,c_v}.
+\]
+Choose disjoint open disks around the finitely many $e^{ic_v}$.
+As $m\to\infty$ each kernel tends uniformly to zero off its disk in
+$\overline\D$. Take $m$ so large that $\sum a_v/m<2^{-n}$ and the
+sum of the absolute contributions outside their respective disks
+is everywhere less than $b_n/16$. At each center the new error is
+then less than $b_n/16$. Shrinking the child intervals gives the
+stated estimate by continuity. At every point at most one term is
+inside its disk, so $\|H_n-H_{n-1}\|_\infty\le5b_n$.
+
+At both steps require $|I_v|\le\exp(-2^{n^2})$ and $h(|I_v|)\le4^{-n}$.
+The limit set $E$ on $\T$ lies in $A$ by closedness of $P$.
+The level covers give $\diml E=0$ and $\HH^h(E)=0$.
+It is polar by the energy argument in Section~4. The series converges
+uniformly to $H$, and on each branch $\omega$,
+\[
+ \re H(e^{it_\omega})=1+\sum_{j\ge1}2^{-j}\omega_{2j}.
+\]
+Use $f=z\exp(\lambda H)$ as in Section~2. Fixing all odd digits gives
+a compact subset whose image projects under $w\mapsto|w|$ onto
+$[e^\lambda,e^{2\lambda}]$. This projection is $1$-Lipschitz.
+Injectivity gives uncountably many disjoint compact images of positive
+length, impossible in a $\sigma$-finite measure space. Countable sets
+have countable images, proving Theorem~\ref{class}.\hfill$\square$
+\newpage
+\section{A polar set with controlled scales}
+
+Fix $0<d\le1$. The proof of sharpness uses the same kernels, now
+with prescribed centers and widths. For $n\ge0$ put
+\[
+ B_n=16(n+1)2^{n/d},\quad r_n=e^{-B_n},\quad
+ m_n=\tfrac34 B_n,\quad w_n=e^{-m_n}.
+\]
+In particular $B_n\ge2B_{n-1}$ for $n\ge1$ and
+$r_n\ll w_n\ll r_{n-1}$. Start with the interval of radius $r_0$
+centered at $0$. In every interval of radius $r_{n-1}$ put two
+intervals of radius $r_n$ centered at offsets $\pm r_{n-1}/2$.
+As before $c_v$ denotes the center of $I_v$ and $t_\omega$ the point
+of the limiting Cantor set with digits $\omega$.
+Let $E=\{e^{it_\omega}\}$.
+
+The cover by $2^n$ arcs gives $\HH^{h_d}(E)=0$, since
+$2^n B_n^{-d}\to0$. For every probability measure on $E$, pairs
+in the same level-$n$ interval have product measure at least
+$2^{-n}$ by Cauchy--Schwarz. The energy with kernel
+$\log(2/|\xi-\zeta|)$ is at least $2^{-n}B_n\to\infty$.
+This proves polarity and works also for the shorter intervals
+of Section~3. In both cases the kernel differs from the usual
+logarithmic kernel by a constant.
+
+\subsection{Choosing the coefficients}
+Set $b_n=2^{-\lfloor\sqrt n\rfloor}$ and
+\[
+ \theta_n=
+ \begin{cases}
+ [8(1-B_{n-1}/m_n)]^{-1},& n=j^2,\ j\ge1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \qquad a_v=b_n[1+\theta_n(2v_n-1)],\quad |v|=n.
+\]
+As $B_{n-1}/m_n\le2/3$, we have $b_n/2\le a_v\le 3b_n/2$.
+Take
+\[
+ H=\sum_{n\ge1}H_n,\qquad H_n=\sum_{|v|=n}a_v K_{m_n,c_v}.
+\]
+Here $\sum 2^n b_n/m_n<\infty$. To verify uniform convergence, fix
+$z\in\overline\D$ and choose a nearest $e^{ic_v}$ at level $n$.
+A different word sharing exactly $k$ initial digits with $v$ has its
+center at chordal distance at least $C r_k$ from $z$, by separation
+and the triangle inequality. There are $2^{n-k-1}$ such words.
+Since $|1-\rho e^{-ic}z|\ge\sqrt\rho\,|e^{ic}-z|$,
+\[
+ \|H_n\|_\infty\lesssim
+ b_n\left(1+\sum_{k<n}2^{n-k-1}\frac{B_k+1}{m_n}\right)
+ \lesssim (n+1)b_n .
+\]
+Here $2^{n-k}B_k/B_n\le1$ since $d\le1$. The last bound is
+summable by grouping $j^2\le n<(j+1)^2$. Hence $H$ is continuous
+on the closed disk and analytic in its interior. In Section~2 take
+$\lambda>0$ so small that also $\|\lambda H\|_\infty<1/4$.
+
+The factor $\theta_n$ compensates for the contribution from the
+sibling of a point's own interval. This will leave an exact binary
+series in the approximation below.
+
+\newpage
+\section{Radial variation and angular separation}
+
+Write $U(\omega)=\re H(e^{it_\omega})$. The square positions will
+govern the radius. The other digits will separate points in angle.
+For each level $n$ replace the real kernel in the sum for $U$ by
+\[
+ D_n(\omega,v)=
+ \begin{cases}
+  1,&v=\omega|_n,\\
+  B_k/m_n,& k<n\text{ is the common prefix length of }\omega,v .
+ \end{cases}
+\]
+The error per kernel is at most $C/m_n$. Indeed, in the first case
+$|1-(1-w_n)e^{i(t_\omega-c_v)}|$ lies between $w_n$ and $w_n+r_n$.
+In the second it is comparable to $r_k$ because the two points
+are in different children of the same interval at level $k$.
+
+At a square level the terms carrying opposite signs cancel in
+every sibling pair except the one containing $\omega|_n$.
+In that pair the difference of the two kernel values is
+$1-B_{n-1}/m_n$. Thus the total with the replacement is
+\begin{equation}\label{digits}
+ C_0+\tfrac18\sum_{j\ge1}2^{-j}(2\omega_{j^2}-1),
+\end{equation}
+where $C_0=\sum_n b_n(1+\sum_{k<n}2^{n-k-1}B_k/m_n)$ is finite.
+Indeed the surviving signed term at $n=j^2$ has magnitude
+$b_n\theta_n(1-B_{n-1}/m_n)=2^{-j}/8$.
+
+\subsection{The error on a cylinder}
+Let $R$ be $U$ minus \eqref{digits}. On each cylinder $Q$ obtained
+by fixing the first $N$ digits,
+\begin{equation}\label{error}
+ \osc_Q R\lesssim 2^{-N/d}.
+\end{equation}
+For $n\le N$ the replacements are constant there. The derivative
+in angle of the actual kernel is at most $e^{m_n}/m_n$, giving
+total oscillation at most $2r_N e^{m_N} S$. For $n>N$ the centers
+outside the level-$N$ interval are at distance $\gtrsim r_{N-1}$
+throughout it. Their replacements are constant and the corresponding
+bound is $C r_N S/r_{N-1}$. For the $2^{n-N}$ centers inside it,
+sum the individual errors to get
+\[
+ C\sum_{n>N} 2^{n-N} b_n/m_n\lesssim 2^{-N/d}
+ \sum_{n>N} b_n/(n+1).
+\]
+Here $2^{n-N}2^{-n/d}\le 2^{-N/d}$ for $n>N$.
+The earlier two bounds are $O(e^{-B_N/4})$, which proves
+\eqref{error}.
+
+\subsection{The angle}
+If two branches first differ at $n$, the interval between their
+angles contains $[c_v+2r_n,c_v+w_n]$ for the left child $v$.
+Here $P_{1-w_n}(t-c_v)\ge1/(2w_n)$ and the interval has length at
+least $w_n/2$. By \eqref{arg} the image arguments differ by at least
+$\lambda b_n/(16m_n)$. On the initial arc $\|\lambda H\|_\infty<1/4$ gives an angular
+range less than $\pi$ and radii above $e^{-1/4}$.
+Thus the image points are separated by at least $c b_n/m_n$
+for some $c>0$ independent of $n$, using
+$|p e^{it}-q e^{iu}|\ge 2\min(p,q)|\sin((t-u)/2)|$.
+
+\newpage
+\section{The dimension of the image}
+
+Give the digits independent fair Bernoulli distributions and let
+$\nu$ be the distribution of $f(e^{it_\omega})$. Take
+\[
+ \delta_N=\frac{c\,b_N}{4m_N}
+\]
+with the separation constant from Section~5. As $b_n/m_n$ decreases,
+a disk of radius $\delta_N$ can meet the image of only one
+level-$N$ cylinder. Call this cylinder $Q$ if it exists.
+
+Within that disk $\lambda U=\log|f|$ varies by at most
+$2e^{1/4}\delta_N$. By \eqref{error}, the values of \eqref{digits}
+for branches landing in the disk must therefore lie in an interval
+of length $O(2^{-N/d})$. Conditional on $Q$, the first
+$k=\lfloor\sqrt N\rfloor$ square digits are fixed. The remaining
+square digits are still independent and fair. The series in
+\eqref{digits} is consequently uniform on an interval of length
+$2^{-k}/4$, by the binary expansion of Lebesgue measure.
+Multiplying the conditional estimate by $\mathbb P(Q)=2^{-N}$ yields
+\begin{equation}\label{mass}
+ \nu(B(y,\delta_N))\lesssim 2^{-N-N/d+\lfloor\sqrt N\rfloor}
+ \qquad(y\in\mathbb C).
+\end{equation}
+
+Since $\log_2(1/\delta_{N+1})=N/d+O_d(\sqrt N+\log(N+1))$,
+the right side of \eqref{mass} is $O_s(\delta_{N+1}^s)$ for every
+$0<s<1+d$. For $\delta_{N+1}<r\le\delta_N$ it follows that
+$\nu(B(y,r))\lesssim_s r^s$. Summing over a cover gives
+$\dimh f(E)\ge1+d$. The upper bound in Section~2 and
+$\HH^{h_d}(E)=0$ now force both $\diml E=d$ and
+$\dimh f(E)=1+d$. This proves Theorem~\ref{main}.\hfill$\square$
+
+In particular, the example at $d=1$ has zero angular length by
+absolute continuity of $\phi$. Its image has infinite length and
+even fails to have $\sigma$-finite length, since a countable union
+of sets of finite length has dimension at most one.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{abb}
+J.~M. Anderson, K.~F. Barth and D.~A. Brannan,
+\href{https://doi.org/10.1112/blms/9.2.129}{Research problems in complex analysis},
+\emph{Bull. London Math. Soc.} \textbf{9} (1977), 129--162.
+\bibitem{agk}
+B. Arslan, A.~P. Goncharov and M. Kocatepe,
+\href{https://doi.org/10.4153/CJM-2002-007-3}{Spaces of Whitney functions on Cantor-type sets},
+\emph{Canad. J. Math.} \textbf{54} (2002), 225--238.
+\bibitem{hl}
+W.~K. Hayman and E.~F. Lingham,
+\href{https://arxiv.org/abs/1809.07200}{Research problems in function theory},
+arXiv:1809.07200 (2018), Problem 6.55, p.~138, and Tables 1--2,
+pp.~252--253. See also the
+\href{https://doi.org/10.1007/978-3-030-25165-9}{2019 Springer edition}.
+\end{thebibliography}
+\endgroup
+\vfill
+{\small\color{ink}\textbf{Research note.}
+AI tools assisted with the construction, proof, literature search
+and writing. The draft has not been independently refereed.}
+\end{document}
